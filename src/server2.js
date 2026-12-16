@@ -20,7 +20,7 @@ import postRoutes from './routes/posts.js';
 import bookRoutes from './routes/books.js';
 import adminRoutes from './routes/admin.js';
 import uploadRoutes from './routes/upload.js';
-import tasksRoute from '/.routes/tasks.js'
+import taskRoutes from './routes/tasks.js';
 import { notFound } from './middleware/notfound.js';
 import { limiter } from './middleware/rateLimiter.js';
 
