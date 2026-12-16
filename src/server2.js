@@ -1,12 +1,12 @@
 
 import express from 'express';
 import helmet from 'helmet';
-import mongoose from 'mongoose';
 import cors from 'cors';
 import swaggerUi from 'swagger-ui-express';
 import dotenv from 'dotenv';
 import morgan from 'morgan';
 
+import connectDB from './config/db.js';
 import { swaggerSpec } from './utils/swagger.js';
 
 import authRoutes from './routes/auth.js';
@@ -35,7 +35,6 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
 app.use(logger);
-app.use('/categories', categoryRoutes);
 
 // Swagger
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
@@ -60,6 +59,7 @@ app.use('/admin', adminRoutes);
 app.use('/upload', uploadRoutes);
 app.use('/tasks', taskRoutes);
 app.use('/transactions', transactionRoutes);
+app.use('/categories', categoryRoutes);
 
 // 404
 app.use(notFound);
@@ -70,9 +70,7 @@ app.use(errorHandler);
 // Start Server
 const startServer = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI_DEV);
-
-    console.log(' ✅MongoDB connected successfully');
+    await connectDB();
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
