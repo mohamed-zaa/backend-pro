@@ -1,6 +1,5 @@
 
 import User from '../models/users.js';
-
 import { generateToken } from '../utils/generateToken.js';
 
 // REGISTER
@@ -8,23 +7,29 @@ export const register = async (req, res, next) => {
   const { name, email, password } = req.body;
 
   try {
-    const exists = await User.findOne({ email });
+    const normalizedEmail = email.toLowerCase().trim();
+
+    const exists = await User.findOne({
+      email: normalizedEmail
+    });
 
     if (exists) {
       return res.status(400).json({
+        success: false,
         message: 'Email already in use'
       });
     }
 
     const user = await User.create({
       name,
-      email,
-      password 
+      email: normalizedEmail,
+      password
     });
 
     const token = generateToken(user._id);
 
     res.status(201).json({
+      success: true,
       message: 'Registration successful',
       token,
       user: {
@@ -36,26 +41,40 @@ export const register = async (req, res, next) => {
     });
 
   } catch (err) {
-    console.log('REGISTER ERROR:', err);
     next(err);
   }
 };
+
 // LOGIN
+
 export const login = async (req, res, next) => {
-  const { email, password } = req.body;
-
   try {
-    const user = await User.findOne({ email }).select('+password');
+    const { email, password } = req.body || {};
 
- if (!user || !(await user.comparePassword(password))) {
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: 'Email and password are required'
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+
+    const user = await User.findOne({
+      email: normalizedEmail
+    }).select('+password');
+
+    if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({
+        success: false,
         message: 'Invalid email or password'
       });
     }
 
     const token = generateToken(user._id);
 
-    res.json({
+    res.status(200).json({
+      success: true,
       message: 'Login successful',
       token,
       user: {
@@ -71,10 +90,14 @@ export const login = async (req, res, next) => {
   }
 };
 
+
 // PROFILE
 export const getProfile = async (req, res, next) => {
   try {
-    res.json(req.user);
+    res.json({
+      success: true,
+      user: req.user
+    });
   } catch (err) {
     next(err);
   }

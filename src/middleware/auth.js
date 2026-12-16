@@ -3,11 +3,11 @@ import jwt from 'jsonwebtoken';
 import User from '../models/users.js';
 
 export const protect = async (req, res, next) => {
-
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({
+      success: false,
       message: 'No token provided'
     });
   }
@@ -17,22 +17,22 @@ export const protect = async (req, res, next) => {
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-   const user = await User.findById(decoded.id).select('-password');
+    const user = await User.findById(decoded.id);
 
     if (!user) {
       return res.status(401).json({
+        success: false,
         message: 'User not found'
       });
     }
 
     req.user = user;
-    console.log('AUTH USER ROLE:', user.role);
 
     next();
 
   } catch (err) {
-    console.log('JWT ERROR:', err.name, err.message);
     return res.status(401).json({
+      success: false,
       message: 'Invalid or expired token'
     });
   }

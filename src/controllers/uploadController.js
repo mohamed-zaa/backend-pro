@@ -11,16 +11,19 @@ export const uploadFile = (req, res, next) => {
 
   const stream = cloudinary.uploader.upload_stream(
     {
-      folder: 'dug_uploads',
-      resource_type: 'auto'
+      folder: 'dugsiiye_uploads',
+      resource_type: 'image'
     },
     (error, result) => {
-      if (error) return next(error);
+      if (error) {
+        return next(error);
+      }
 
       return res.status(201).json({
         success: true,
         message: 'Profile picture uploaded successfully',
-        fileUrl: result.secure_url
+        fileUrl: result.secure_url,
+        publicId: result.public_id
       });
     }
   );

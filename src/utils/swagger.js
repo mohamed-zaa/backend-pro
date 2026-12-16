@@ -1,18 +1,23 @@
+
 import swaggerJSDoc from 'swagger-jsdoc';
 
 const options = {
   definition: {
     openapi: '3.0.0',
+
     info: {
-      title: 'Task Manager API',
+      title: 'Personal Finance Tracker API',
       version: '1.0.0',
-      description: 'API documentation for our task manager backend'
+      description: 'REST API for managing personal income, expenses, users and profile pictures'
     },
+
     servers: [
       {
-        url: 'http://localhost:5000'
+        url: 'http://localhost:5000',
+        description: 'Local Development Server'
       }
     ],
+
     components: {
       securitySchemes: {
         bearerAuth: {
@@ -21,14 +26,10 @@ const options = {
           bearerFormat: 'JWT'
         }
       }
-    },
-    security: [
-      {
-        bearerAuth: []
-      }
-    ]
+    }
   },
-  apis: ['./routes/*.js'] // Where your route files live
+
+  apis: ['./src/routes/*.js']
 };
 
 export const swaggerSpec = swaggerJSDoc(options);

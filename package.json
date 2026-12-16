@@ -1,8 +1,9 @@
+
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Node.js Backend Project",
-  "main": "src/server.js",
+  "description": "Personal Finance Tracker API",
+  "main": "src/server2.js",
   "type": "module",
   "scripts": {
     "start": "node src/server2.js",
