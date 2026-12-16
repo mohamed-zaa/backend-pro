@@ -5,7 +5,7 @@ import {
   updateTask,
   deleteTask
 } from '../controllers/taskController.js';
-import { protect } from '../middlewares/auth.js';
+import { protect } from '../middleware/auth.js';
 import { validate } from '../middlewares/validateZod.js';
 import { taskValidationSchema } from '../schemas/taskSchema.js';
 
