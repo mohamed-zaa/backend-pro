@@ -1,0 +1,29 @@
+
+import cloudinary from '../utils/cloudinary.js';
+
+export const uploadFile = (req, res, next) => {
+  if (!req.file) {
+    return res.status(400).json({
+      success: false,
+      message: 'No file uploaded'
+    });
+  }
+
+  const stream = cloudinary.uploader.upload_stream(
+    {
+      folder: 'dug_uploads',
+      resource_type: 'auto'
+    },
+    (error, result) => {
+      if (error) return next(error);
+
+      return res.status(201).json({
+        success: true,
+        message: 'Profile picture uploaded successfully',
+        fileUrl: result.secure_url
+      });
+    }
+  );
+
+  stream.end(req.file.buffer);
+};
