@@ -1,5 +1,5 @@
 
-import Book from '../models/Book.js';
+import Book from '../models/book.js';
 
 // CREATE
 export const createBook = async (req, res) => {
