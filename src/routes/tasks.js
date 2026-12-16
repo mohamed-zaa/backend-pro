@@ -6,7 +6,7 @@ import {
   deleteTask
 } from '../controllers/taskController.js';
 import { protect } from '../middleware/auth.js';
-import { validateZod } from '../middleware/validateZod.js';
+import { validate } from '../middleware/validateZod.js';
 import { taskValidationSchema } from '../schemas/taskSchema.js';
 
 const router = express.Router();
