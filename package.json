@@ -6,9 +6,9 @@
   "main": "src/server2.js",
   "type": "module",
   "scripts": {
-    "start": "node src/server2.js",
-    "dev": "nodemon src/server2.js"
-  },
+  "start": "node backend/server2.js",
+  "dev": "nodemon backend/server2.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

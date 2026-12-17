@@ -1,10 +1,17 @@
 
+
+
+
+
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import swaggerUi from 'swagger-ui-express';
 import dotenv from 'dotenv';
 import morgan from 'morgan';
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 import connectDB from './config/db.js';
 import { swaggerSpec } from './utils/swagger.js';
@@ -37,7 +44,7 @@ app.use(morgan('dev'));
 app.use(logger);
 
 // Swagger
-app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Home
 app.get('/', (req, res) => {
@@ -51,15 +58,15 @@ app.get('/', (req, res) => {
 app.use(limiter);
 
 // Routes
-app.use('/users', userRoutes);
-app.use('/posts', postRoutes);
-app.use('/books', bookRoutes);
-app.use('/auth', authRoutes);
-app.use('/admin', adminRoutes);
-app.use('/upload', uploadRoutes);
-app.use('/tasks', taskRoutes);
-app.use('/transactions', transactionRoutes);
-app.use('/categories', categoryRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/posts', postRoutes);
+app.use('/api/books', bookRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/transactions', transactionRoutes);
+app.use('/api/categories', categoryRoutes);
 
 // 404
 app.use(notFound);
@@ -73,7 +80,7 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+      console.log(` ✅ Server running on port ${PORT}`);
     });
 
   } catch (error) {
