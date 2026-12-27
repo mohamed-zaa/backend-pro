@@ -10,6 +10,7 @@ import { validate } from '../middleware/validateZod.js';
 import { taskValidationSchema } from '../schemas/taskSchema.js';
 
 const router = express.Router();
+router.use(protect);
 /**
  * @swagger
  * /tasks:
@@ -22,9 +23,9 @@ const router = express.Router();
  *       200:
  *         description: A list of tasks
  */
-router.use(protect);
+// router.use(protect);
 
-router.post('/', validate(taskValidationSchema), createTask);
+router.post('/', protect,validate(taskValidationSchema), createTask);
 /**
  * @swagger
  * /tasks:

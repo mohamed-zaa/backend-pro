@@ -98,6 +98,6 @@ router.post('/login', login);
  *       401:
  *         description: Unauthorized
  */
-router.get('/profile', protect, getProfile);
+router.get('/me', protect, getProfile);
 
 export default router;

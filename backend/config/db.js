@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    const mongoURI = process.env.MONGO_URI_PRO;
+    const mongoURI = process.env.MONGO_URI_dev;
 
     if (!mongoURI) {
       throw new Error('MONGO_URI_PRO is missing from environment variables');

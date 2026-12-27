@@ -1,6 +1,8 @@
 
 
 
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 
 import express from 'express';
@@ -37,7 +39,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(helmet());
+app.use(helmet({
+  origin: ["http://localhost:5000","https://modev.com"]
+}));
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
@@ -67,6 +71,25 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/categories', categoryRoutes);
+
+
+// Server fronted in Production
+
+if (process.env.NODE_ENV === "production") {
+
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+    app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
+    // Serve the frontend app
+
+    app.get(/.*/, (req, res) => {
+        res.send(path.join(__dirname, '..', 'frontend', 'dist', 'index.html'));
+    })
+}
+
+
+
 
 // 404
 app.use(notFound);

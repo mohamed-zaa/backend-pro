@@ -1,4 +1,3 @@
-
 {
   "name": "backend",
   "version": "1.0.0",
@@ -6,13 +5,17 @@
   "main": "src/server2.js",
   "type": "module",
   "scripts": {
-  "start": "node backend/server2.js",
-  "dev": "nodemon backend/server2.js"
-},
+    "start": "node backend/server2.js",
+    "server": "nodemon backend/server2.js",
+    "client": "npm run dev --prefix frontend",
+    "dev":"concurrently \"npm run server\"   \"npm run client\" ",
+     "build": "npm install && npm install --prefix frontend --production=false && npm run build --prefix frontend"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "nodemon": "^3.1.14"
   },
   "dependencies": {
